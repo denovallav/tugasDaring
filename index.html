@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menyimpan dan Mengambil Data Sederhana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Menyimpan dan Mengambil Data Sederhana</h1>
+        <label for="name">Masukkan Barang :</label>
+        <input type="text" id="name" placeholder="Nama Barang">
+        <button id="saveBtn">Simpan</button>
+        <button id="deleteBtn">Hapus</button>
+        
+        <div class="stored-data">
+            <h2>Data Tersimpan</h2>
+            <p id="output">Nama Barang: </p>
+        </div>
+    </div>
+
+    <script>
+        // Memuat data dari local storage saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const storedName = localStorage.getItem('itemName');
+            if (storedName) {
+                document.getElementById('output').textContent = 'Nama Barang: ' + storedName;
+            }
+        });
+
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            localStorage.setItem('itemName', name); // Menyimpan data ke local storage
+            document.getElementById('output').textContent = 'Nama Barang: ' + name;
+        });
+
+        document.getElementById('deleteBtn').addEventListener('click', function() {
+            localStorage.removeItem('itemName'); // Menghapus data dari local storage
+            document.getElementById('output').textContent = 'Nama Barang: ';
+            document.getElementById('name').value = ''; // Menghapus input
+        });
+    </script>
+</body>
+</html>
